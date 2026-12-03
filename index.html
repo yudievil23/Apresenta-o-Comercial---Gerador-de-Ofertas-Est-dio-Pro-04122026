@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Ofertas — Estúdio Pro | Apresentação Oficial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+            impact: ['Anton', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#090d16',
+            panel: '#0f172a',
+            card: '#1e293b',
+            brandRed: '#dc2626',
+            brandOrange: '#f59e0b',
+            brandBlue: '#1045b2',
+            brandEmerald: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #090d16;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Fundo tecnológico sutil */
+    .bg-grid-pattern {
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(16, 69, 178, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.14), transparent 42%),
+        linear-gradient(to right, rgba(51, 65, 85, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(51, 65, 85, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Transição de slides */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      height: calc(100vh - 124px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Raios de fundo simulando o Canvas do sistema */
+    .sunburst-banner {
+      background: repeating-conic-gradient(
+        from 0deg at 55% 55%,
+        rgba(255, 255, 255, 0.08) 0deg 15deg,
+        rgba(0, 0, 0, 0.08) 15deg 30deg
+      );
+    }
+
+    /* Scrollbar discreta */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-track { background: transparent; }
+    .slide::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+
+    /* Animação suave de flutuação */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-grid-pattern min-h-screen flex flex-col justify-between">
+
+  <!-- BARRA SUPERIOR DE NAVEGAÇÃO -->
+  <header class="h-16 px-4 sm:px-8 border-b border-slate-800/90 bg-slate-950/80 backdrop-blur-md flex items-center justify-between z-30">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brandRed to-brandOrange flex items-center justify-center font-black text-white shadow-lg shadow-red-600/25">
+        GO
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">Gerador de Ofertas</span>
+          <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Estúdio Pro</span>
+        </div>
+        <p class="text-[11px] text-slate-400 hidden sm:block">Sistema Inteligente de Criação de Cartazes & Encartes Promocionais</p>
+      </div>
+    </div>
+
+    <!-- Indicador de Progresso Central -->
+    <div class="hidden md:flex items-center gap-1.5" id="top-dots-container" aria-label="Progresso dos slides"></div>
+
+    <!-- Controles Direitos -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span id="slide-counter" class="text-xs font-extrabold tabular-nums px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700/80 text-amber-400">
+        01 / 11
+      </span>
+      <button id="toggle-menu-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition">
+        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="hidden sm:inline">Índice</span>
+      </button>
+      <button id="fullscreen-btn" type="button" title="Tela Cheia" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MODAL / MENU ÍNDICE DE SLIDES -->
+  <div id="slides-index-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Navegação Rápida</span>
+          <h3 class="text-lg font-extrabold text-white">Índice da Apresentação</h3>
+        </div>
+        <button id="close-menu-btn" type="button" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+      <div id="index-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL DOS SLIDES -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-center">
+
+    <!-- =====================================================================
+         SLIDE 01: CAPA / PROPOSTA DE VALOR
+         ===================================================================== -->
+    <section class="slide active w-full flex-col justify-center py-6" data-title="01. Gerador de Ofertas Pro">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-extrabold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            01 · Sistema de Criação de Ofertas
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-black leading-[1.08] tracking-tight text-white">
+            GERADOR DE OFERTAS <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500">ESTÚDIO PRO</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Crie ofertas promocionais de maneira <strong class="text-white">rápida, prática, personalizada e profissional</strong> para o seu supermercado ou comércio — diretamente pelo navegador, <strong class="text-emerald-400">100% offline no navegador</strong>, sem instalação e sem softwares pagos.
+          </p>
+
+          <!-- 4 Pilares da Capa -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 hover:border-amber-500/50 transition">
+              <div class="text-amber-400 font-black text-xs uppercase tracking-wider mb-1">⚡ Prático</div>
+              <p class="text-xs text-slate-300 font-medium">Fácil de utilizar por qualquer funcionário</p>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 hover:border-amber-500/50 transition">
+              <div class="text-orange-400 font-black text-xs uppercase tracking-wider mb-1">🚀 Rápido</div>
+              <p class="text-xs text-slate-300 font-medium">Crie cartazes completos em poucos minutos</p>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 hover:border-amber-500/50 transition">
+              <div class="text-blue-400 font-black text-xs uppercase tracking-wider mb-1">🎨 Personalizado</div>
+              <p class="text-xs text-slate-300 font-medium">Sua logo, suas cores e identidade visual</p>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 hover:border-amber-500/50 transition">
+              <div class="text-emerald-400 font-black text-xs uppercase tracking-wider mb-1">🏆 Profissional</div>
+              <p class="text-xs text-slate-300 font-medium">Designs atraentes prontos para vender</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="button" onclick="goToSlide(1)" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white font-extrabold text-sm shadow-lg shadow-red-600/30 transition flex items-center gap-2">
+              Explorar Apresentação Completa
+              <span>→</span>
+            </button>
+            <button type="button" onclick="goToSlide(9)" class="px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition">
+              Ver Planos de Acesso
+            </button>
+          </div>
+        </div>
+
+        <!-- Mockup Visual Realista do Sistema ( Gerador de ofertas) -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900 border border-slate-700/80 rounded-2xl p-3 shadow-2xl animate-float">
+            <!-- Barra do navegador simulada -->
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-950 rounded-t-xl border-b border-slate-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-400">Estúdio de Ofertas Pro · 2400×1720px HD</span>
+              <span class="text-[10px] font-bold text-emerald-400">● Online/Offline</span>
+            </div>
+
+            <!-- Cartaz Renderizado no Estilo do Canvas -->
+            <div class="relative rounded-b-xl overflow-hidden bg-[#1045b2] sunburst-banner p-4 sm:p-5 border-t border-blue-400/20">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-14 h-14 rounded-full bg-blue-950 border-2 border-amber-400 flex flex-col items-center justify-center shadow-lg shrink-0">
+                  <span class="text-[9px] font-black text-amber-300 leading-none">SUPER</span>
+                  <span class="text-xs font-black text-white leading-tight">SENAC</span>
+                </div>
+                <div class="flex-1">
+                  <div class="bg-[#ff7f05] text-white font-impact text-2xl sm:text-3xl text-center py-1 rounded-xl tracking-wide shadow">
+                    OFERTA
+                  </div>
+                  <div class="bg-[#ffdf00] text-slate-950 font-black text-[11px] text-center py-0.5 px-3 rounded-lg mx-auto w-4/5 -mt-1 shadow">
+                    IMPERDÍVEL
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 items-center my-2">
+                <div class="col-span-5 text-white">
+                  <div class="font-impact text-xl sm:text-2xl leading-tight drop-shadow">
+                    ÓLEO<br>SERRA<br>VERDE 1L
+                  </div>
+                  <div class="h-1 w-full bg-[#ff7f05] rounded my-2"></div>
+                  <div class="font-black text-xs tracking-wider">UNIDADE</div>
+                </div>
+                <div class="col-span-7 bg-[#ffdf00] border-4 border-[#ff7f05] rounded-2xl p-3 text-slate-950 shadow-xl relative">
+                  <span class="text-xs font-black block">R$</span>
+                  <div class="flex items-start justify-center leading-none font-impact">
+                    <span class="text-5xl sm:text-6xl">8</span>
+                    <span class="text-2xl sm:text-3xl mt-1">,50</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Ondas inferiores -->
+              <div class="h-2.5 w-full bg-gradient-to-r from-[#ff7f05] via-[#ffdf00] to-[#ff7f05] rounded-full mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02: O DESAFIO DAS OFERTAS NO VAREJO
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="02. O Desafio das Ofertas">
+      <div class="max-w-5xl mx-auto w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-red-400">02 · Diagnóstico Comercial</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">O Desafio das Ofertas nos Supermercados</h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+            Por que mudar a forma de anunciar?
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
+          Em muitos supermercados e comércios varejistas, a criação de materiais promocionais ainda depende de <strong class="text-amber-400">ferramentas pouco práticas, processos manuais e horas dedicadas à edição de cada arte</strong> — fazendo a loja perder o timing ideal das promoções e vendas diárias.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-900 border border-red-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-red-500 transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center font-black text-lg mb-4">⏱️</div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-red-400">Gargalo 01</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5 mb-2">TEMPO</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>Edições demoradas:</strong> Montar cartazes um por um consome horas preciosas da equipe comercial.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+              Atraso na divulgação de preços
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500 transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center font-black text-lg mb-4">📐</div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Gargalo 02</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5 mb-2">PADRONIZAÇÃO</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>Dificuldade em manter um padrão visual:</strong> Artes desalinhadas, fontes diferentes e perda da identidade da loja.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+              Visual amador reduz a confiança
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-orange-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-orange-500 transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center font-black text-lg mb-4">⚡</div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-orange-400">Gargalo 03</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5 mb-2">AGILIDADE</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>Necessidade de respostas rápidas:</strong> Ofertas relâmpago, hortifrúti e açougue exigem publicação imediata.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+              Concorrência muda preços toda hora
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-blue-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-blue-500 transition">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center font-black text-lg mb-4">🔓</div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-400">Gargalo 04</span>
+              <h3 class="text-lg font-extrabold text-white mt-0.5 mb-2">AUTONOMIA</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <strong>Dependência de ferramentas externas:</strong> Refém de softwares complexos, licenças caras ou terceiros.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+              Custo alto por peça criada
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03: O QUE OFERECEMOS (SOLUÇÃO COMPLETA)
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="03. O Que Oferecemos">
+      <div class="max-w-6xl mx-auto w-full space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">03 · Solução Tudo-em-Um</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-white">O Que Oferecemos para o Seu Negócio</h2>
+          <p class="text-sm sm:text-base text-slate-300">
+            Tudo o que você precisa para criar, personalizar e publicar ofertas de forma simples, rápida e profissional em um único lugar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-amber-400/60 transition">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-4">🛒</div>
+            <h3 class="font-extrabold text-white text-base mb-1">CATÁLOGO</h3>
+            <span class="inline-block text-[11px] font-bold text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full mb-2">Produtos & Modelos</span>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              12 modelos prontos por setor e histórico local para reaproveitar produtos e campanhas recorrentes.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-orange-400/60 transition">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center text-2xl mb-4">✏️</div>
+            <h3 class="font-extrabold text-white text-base mb-1">EDIÇÃO</h3>
+            <span class="inline-block text-[11px] font-bold text-orange-400 bg-orange-500/10 px-2.5 py-0.5 rounded-full mb-2">Personalização ao Vivo</span>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Alteração instantânea de textos, títulos, fontes, alinhamento, cores e identidade visual da loja.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-blue-400/60 transition">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-2xl mb-4">🖼️</div>
+            <h3 class="font-extrabold text-white text-base mb-1">IMAGENS</h3>
+            <span class="inline-block text-[11px] font-bold text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded-full mb-2">Logo & Fotos PNG</span>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upload fácil da logomarca e fotos PNG dos produtos com arraste livre, zoom e controle de camadas.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-yellow-400/60 transition">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-yellow-500/15 border border-yellow-500/30 text-yellow-300 flex items-center justify-center text-2xl mb-4">🏷️</div>
+            <h3 class="font-extrabold text-white text-base mb-1">PREÇOS</h3>
+            <span class="inline-block text-[11px] font-bold text-yellow-300 bg-yellow-500/10 px-2.5 py-0.5 rounded-full mb-2">Valores & Descontos</span>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Quadro de preço de alto impacto visual com destaque automático para reais, centavos, unidade e validade.
+            </p>
+          </div>
+
+          <div class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-emerald-400/60 transition">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl mb-4">📥</div>
+            <h3 class="font-extrabold text-white text-base mb-1">EXPORTAÇÃO</h3>
+            <span class="inline-block text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full mb-2">Artes Prontas HD</span>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Download imediato em PNG (2400×1720px), JPG leve, PDF/Impressão e formatos oficiais do Instagram.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-slate-900 via-slate-800/90 to-slate-900 border border-slate-700 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-extrabold text-xs">ZERO BUROCRACIA</span>
+            <p class="text-xs sm:text-sm text-slate-200 font-medium">
+              Funciona diretamente no navegador (Chrome, Edge, Safari, Mobile), mesmo sem internet após carregado.
+            </p>
+          </div>
+          <span class="text-xs font-extrabold text-amber-400 shrink-0">Sem marca-d'água · Exportação HD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04: ESTÚDIO CRIATIVO & PERSONALIZAÇÃO AVANÇADA (INTERATIVO!)
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="04. Estúdio Criativo & Personalização">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full">
+        <div class="lg:col-span-6 space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">04 · Estúdio Criativo em Tempo Real</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-black text-white mt-1">Personalização Total da Sua Marca</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              O sistema oferece recursos avançados que adaptam cada oferta exatamente à identidade visual do seu supermercado.
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-sm text-white">1. Logomarca Interativa & Camadas</strong>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-400">40% a 220%</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Troca com 1 clique (ou duplo clique direto no cartaz), <strong>arraste livre (drag-and-drop)</strong> no Canvas, ajuste de escala e alternância de camada (<strong>Frente ou Atrás</strong> dos elementos).
+              </p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-sm text-white">2. Imagem PNG do Produto & Posicionamento</strong>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-400">30% a 220%</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Upload de fotos PNG com arraste livre na arte, redimensionamento preciso, botão de centralização rápida e controle de camada Frente/Atrás.
+              </p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <div class="flex items-center justify-between mb-1">
+                <strong class="text-sm text-white">3. Tipografia Inteligente & Identidade do Comércio</strong>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400">Auto-Fit</span>
+              </div>
+              <p class="text-xs text-slate-300">
+                Nome do comércio e slogan sincronizados; ajuste automático de tamanho e quebra de linha para nunca cortar textos; <strong>4 fontes</strong> (Impact, Inter, Montserrat, Oswald), alinhamento, moeda, centavos e validade opcional.
+              </p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5">
+              <strong class="text-sm text-white block mb-2">4. Teste Agora: Clique para Trocar a Paleta do Cartaz ao Lado</strong>
+              <div class="grid grid-cols-4 gap-1.5" id="demo-palette-buttons">
+                <button type="button" data-bg="#1045b2" data-accent="#ff7f05" data-box="#ffdf00" data-label="Azul Comercial" class="demo-pal-btn px-2 py-1.5 rounded-lg bg-slate-950 border border-amber-400 text-[11px] font-bold text-white flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#1045b2] border border-white/40"></span>Azul
+                </button>
+                <button type="button" data-bg="#dc2626" data-accent="#facc15" data-box="#1e293b" data-label="Vermelho Oferta" class="demo-pal-btn px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#dc2626] border border-white/40"></span>Vermelho
+                </button>
+                <button type="button" data-bg="#16a34a" data-accent="#bef264" data-box="#052e16" data-label="Verde Hortifrúti" class="demo-pal-btn px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] border border-white/40"></span>Hortifrúti
+                </button>
+                <button type="button" data-bg="#0f172a" data-accent="#eab308" data-box="#334155" data-label="Black Elegance" class="demo-pal-btn px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#0f172a] border border-amber-400"></span>Black
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartaz Interativo Demonstrativo (Cerveja Pilsen 350ml R$ 9,99) -->
+        <div class="lg:col-span-6">
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 shadow-2xl">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold text-emerald-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                PRÉVIA INTERATIVA DO MOTOR CRIATIVO
+              </span>
+              <span id="demo-palette-name" class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                Azul Comercial
+              </span>
+            </div>
+
+            <div id="demo-banner-card" class="rounded-xl p-5 sunburst-banner transition-colors duration-300 shadow-inner" style="background-color: #1045b2;">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-14 h-14 rounded-full bg-slate-950 border-2 border-white/80 flex items-center justify-center font-black text-xs text-white shadow">
+                  LOGO
+                </div>
+                <div class="flex-1">
+                  <div id="demo-banner-accent" class="font-impact text-2xl sm:text-3xl text-center py-1 rounded-xl tracking-wide shadow transition-colors duration-300" style="background-color: #ff7f05; color: #ffffff;">
+                    OFERTA
+                  </div>
+                  <div class="bg-white text-slate-950 font-black text-[11px] text-center py-0.5 px-3 rounded-lg mx-auto w-4/5 -mt-1 shadow">
+                    IMPERDÍVEL NESTA SEMANA
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 items-center my-2">
+                <div class="col-span-6 text-white">
+                  <div class="font-impact text-2xl sm:text-3xl leading-tight drop-shadow">
+                    CERVEJA<br>PILSEN<br>350ML
+                  </div>
+                  <p class="text-[11px] font-bold text-white/90 mt-1">LATA FARDINHO C/ 12 UNIDADES</p>
+                  <div id="demo-banner-line" class="h-1 w-full rounded my-2 transition-colors duration-300" style="background-color: #ff7f05;"></div>
+                  <div class="font-black text-xs tracking-wider">APENAS POR UN.</div>
+                </div>
+                <div id="demo-banner-pricebox" class="col-span-6 rounded-2xl p-4 shadow-xl border-4 transition-colors duration-300" style="background-color: #ffdf00; border-color: #ff7f05; color: #0f172a;">
+                  <span class="text-sm font-black block">R$</span>
+                  <div class="flex items-start justify-center leading-none font-impact">
+                    <span class="text-5xl sm:text-6xl">9</span>
+                    <span class="text-2xl sm:text-3xl mt-1">,99</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span>• 8 Paletas prontas + 4 seletores individuais de cor</span>
+              <span>• Cálculo automático de contraste de leitura</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05: BIBLIOTECA DE MODELOS & SETORES DO SUPERMERCADO
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="05. Biblioteca de Modelos Prontos">
+      <div class="max-w-6xl mx-auto w-full space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">05 · Catálogo Visual Setorizado</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Biblioteca com 12 Modelos & 11 Categorias</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Layouts pré-configurados com cores, fontes e chamadas persuasivas para cada departamento da sua loja.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold">Todos</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Tradicionais</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Alimentos</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Bebidas</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Limpeza</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Hortifrúti</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Açougue</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Padaria</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Relâmpago</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Liquidação</span>
+            <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-[11px] font-semibold">Modernos</span>
+          </div>
+        </div>
+
+        <!-- Grid representativo dos modelos reais cadastrados no app.js -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#1045b2] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#ff7f05] text-slate-950">OFERTA</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Tradicional</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Cerveja Pilsen 350ml</div>
+              <div class="text-base font-black text-[#ffdf00]">R$ 9,99</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Clássico Comercial</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#dc2626] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#facc15] text-slate-950">OFERTA</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Tradicional</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Arroz Branco Tipo 1</div>
+              <div class="text-base font-black text-[#facc15]">R$ 24,90</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Super Oferta Vermelha</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#16a34a] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#bef264] text-slate-950">FRESCO</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Hortifrúti</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Tomate Longa Vida</div>
+              <div class="text-base font-black text-[#bef264]">R$ 5,99</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Hortifrúti Fresquinho</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#991b1b] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#fca5a5] text-slate-950">AÇOUGUE</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Açougue</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Alcatra Bovina Resfriada</div>
+              <div class="text-base font-black text-[#fca5a5]">R$ 39,90</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Açougue Nobre</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#d97706] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#fde68a] text-slate-950">QUENTINHO</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Padaria</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Pão Francês Artesanal</div>
+              <div class="text-base font-black text-[#fde68a]">R$ 12,99</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Padaria & Confeitaria</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#0d9488] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#99f6e4] text-slate-950">ECONOMIA</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Limpeza</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Sabão em Pó 1,6kg</div>
+              <div class="text-base font-black text-[#99f6e4]">R$ 18,50</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Limpeza Total</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#7c3aed] mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#ddd6fe] text-slate-950">RELÂMPAGO</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Relâmpago</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Leite Integral UHT 1L</div>
+              <div class="text-base font-black text-[#ddd6fe]">R$ 4,49</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Oferta Relâmpago</div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 hover:border-amber-400 transition">
+            <div class="rounded-lg p-3 bg-[#0f172a] border border-amber-500/30 mb-2">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-[#eab308] text-slate-950">DESTAQUE</span>
+                <span class="text-[9px] uppercase bg-black/40 px-1.5 py-0.5 rounded text-white">Moderno</span>
+              </div>
+              <div class="text-xs font-black text-white truncate">Azeite Extra Virgem 500ml</div>
+              <div class="text-base font-black text-[#eab308]">R$ 29,90</div>
+            </div>
+            <div class="text-xs font-bold text-slate-200">Moderno Black & Gold</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06: GERENCIADOR DE ESCALAS DE POSTAGENS (INSTAGRAM)
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="06. Gerenciador de Escalas Instagram">
+      <div class="max-w-6xl mx-auto w-full space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">06 · Redes Sociais Automáticas</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Gerenciador de Escalas de Postagens (Instagram)</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Crie a arte uma única vez no Editar Arte e adapte automaticamente para os <strong class="text-white">6 formatos oficiais do Instagram</strong> com ajustes independentes.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold shrink-0">
+            Sincronização em Tempo Real
+          </span>
+        </div>
+
+        <!-- Os 6 Formatos Oficiais do Instagram presentes no código -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-slate-900 border border-amber-400/60 rounded-xl p-3.5 text-center">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-lg border-2 border-amber-400 bg-amber-500/10 flex items-center justify-center text-[10px] font-black text-amber-300">1:1</div>
+            <strong class="text-xs text-white block">Feed Quadrado</strong>
+            <span class="text-[11px] font-bold text-amber-400">1080 × 1080 px</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center hover:border-amber-400 transition">
+            <div class="w-8 h-10 mx-auto mb-2 rounded-lg border-2 border-blue-400 bg-blue-500/10 flex items-center justify-center text-[10px] font-black text-blue-300">4:5</div>
+            <strong class="text-xs text-white block">Feed Vertical</strong>
+            <span class="text-[11px] font-bold text-slate-300">1080 × 1350 px</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center hover:border-amber-400 transition">
+            <div class="w-12 h-7 mx-auto mb-3 mt-1.5 rounded-lg border-2 border-orange-400 bg-orange-500/10 flex items-center justify-center text-[9px] font-black text-orange-300">1.91:1</div>
+            <strong class="text-xs text-white block">Feed Horizontal</strong>
+            <span class="text-[11px] font-bold text-slate-300">1080 × 566 px</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center hover:border-amber-400 transition">
+            <div class="w-7 h-11 mx-auto mb-1.5 rounded-lg border-2 border-pink-400 bg-pink-500/10 flex items-center justify-center text-[9px] font-black text-pink-300">9:16</div>
+            <strong class="text-xs text-white block">Stories</strong>
+            <span class="text-[11px] font-bold text-slate-300">1080 × 1920 px</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center hover:border-amber-400 transition">
+            <div class="w-7 h-11 mx-auto mb-1.5 rounded-lg border-2 border-purple-400 bg-purple-500/10 flex items-center justify-center text-[9px] font-black text-purple-300">9:16</div>
+            <strong class="text-xs text-white block">Reels</strong>
+            <span class="text-[11px] font-bold text-slate-300">1080 × 1920 px</span>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-center hover:border-amber-400 transition">
+            <div class="w-10 h-10 mx-auto mb-2 rounded-full border-2 border-emerald-400 bg-emerald-500/10 flex items-center justify-center text-[9px] font-black text-emerald-300">1:1</div>
+            <strong class="text-xs text-white block">Foto de Perfil</strong>
+            <span class="text-[11px] font-bold text-slate-300">320 × 320 px</span>
+          </div>
+        </div>
+
+        <!-- Recursos Exclusivos do Gerenciador de Escalas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-amber-400 mb-1.5">✨ Posição Ideal Automática</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              O botão <strong>"Sugerir Posição Ideal"</strong> reorganiza automaticamente logo, produto PNG, título e preço de acordo com a orientação (vertical, quadrada, horizontal ou circular) sem sobreposições.
+            </p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-blue-400 mb-1.5">🎯 Arraste & Escala Individual</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Arraste qualquer elemento (Logomarca, Produto PNG, Título & Selo, Texto Produto ou Quadro de Preço) direto na prévia e ajuste largura/altura com trava de proporção.
+            </p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <h3 class="text-sm font-extrabold text-emerald-400 mb-1.5">🛡️ Guias de Área Segura</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Exibe margens de segurança visuais (incluindo recorte circular para foto de perfil e zonas superiores/inferiores dos Stories/Reels) garantindo que nada fique cortado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07: EXPORTAÇÃO MULTI-CANAL & GESTÃO INTELIGENTE
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="07. Exportação & Gestão Inteligente">
+      <div class="max-w-6xl mx-auto w-full space-y-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">07 · Produtividade & Divulgação</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Exportação Multi-Canal & Gestão Completa</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Gere a arte final no formato ideal para cada canal de vendas e gerencie suas campanhas com facilidade.
+          </p>
+        </div>
+
+        <!-- 3 Opções de Exportação do PDF / Sistema -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/40 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs">PNG · ALTA DEFINIÇÃO</span>
+              <span class="text-xs font-bold text-slate-400">2400 × 1720 px</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Ideal para Redes Sociais</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Exportação em super resolução (escala 2x do Canvas) sem perda de nitidez e sem marca-d'água. Perfeito para Instagram, Facebook, Status e TVs internas da loja.
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-blue-500/40 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-black text-xs">JPG · COMPACTO</span>
+              <span class="text-xs font-bold text-slate-400">Carregamento Rápido</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Ideal para Compartilhamento</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Arquivo leve otimizado para envio instantâneo em listas de transmissão e grupos de ofertas do WhatsApp sem consumir dados móveis dos clientes.
+            </p>
+          </div>
+
+          <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-emerald-500/40 rounded-2xl p-5 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black text-xs">PDF / IMPRESSÃO</span>
+              <span class="text-xs font-bold text-slate-400">Modo Paisagem</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Pronto para Impressão</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Folha de estilos dedicada (<code class="text-emerald-400">@media print</code>) que oculta menus e imprime o cartaz limpo em alta definição para gôndolas, murais e cartazes A4/A3.
+            </p>
+          </div>
+        </div>
+
+        <!-- Recursos Complementares do Ecossistema (Ofertas Salvas, Manual Interativo, Multi-Dispositivo) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center font-black shrink-0">💾</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Ofertas Salvas & Auto-Rascunho</h4>
+              <p class="text-xs text-slate-300 mt-1">
+                Salvamento automático enquanto você digita e biblioteca local para até <strong>100 ofertas</strong>, permitindo reabrir, atualizar o preço e republicar em segundos.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-black shrink-0">📘</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Manual Interativo Integrado</h4>
+              <p class="text-xs text-slate-300 mt-1">
+                Aba <strong>"Como Usar"</strong> com 9 tópicos guiados passo a passo, exemplos práticos e botão <em>"Testar esta função agora"</em> para treinar novos colaboradores.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-black shrink-0">📱</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Detecção Inteligente de Tela</h4>
+              <p class="text-xs text-slate-300 mt-1">
+                Identifica automaticamente Desktop, Notebook, iPad, Tablet, iPhone ou Android, adaptando layout e gestos de toque na tela.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08: DIFERENCIAIS E BENEFÍCIOS COMPETITIVOS
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="08. Diferenciais e Benefícios">
+      <div class="max-w-6xl mx-auto w-full space-y-6">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">08 · Vantagens Competitivas</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Por Que Escolher o Gerador de Ofertas?</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Mais eficiência operacional, mais visibilidade nas gôndolas e redes sociais, e ofertas que realmente vendem.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-900 border border-slate-800 hover:border-amber-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl font-black mb-3">⚡</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Agilidade Extrema</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Crie ofertas completas em poucos minutos. Recebeu uma carga nova ou baixou o preço? O cartaz fica pronto na mesma hora.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 hover:border-blue-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl font-black mb-3">🎯</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Padronização Visual</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Mantenha a identidade visual do seu supermercado consistente em todas as peças, fortalecendo a marca diante do consumidor.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 hover:border-emerald-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl font-black mb-3">🌐</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Acesso Direto no Navegador</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Use diretamente pelo navegador sem instalação complexa, sem depender de computadores superpotentes e com suporte offline.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 hover:border-orange-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-xl font-black mb-3">🎨</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Personalização Sob Medida</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Adapte cores, fontes, textos, logomarca, fotos PNG e formatos do Instagram de acordo com cada campanha comercial.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 hover:border-red-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center text-xl font-black mb-3">💰</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Redução Real de Custos</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Elimine a necessidade de assinaturas mensais de programas de edição pagos ou contratação externa para cada encarte diário.
+            </p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 hover:border-purple-400/60 rounded-2xl p-5 transition">
+            <div class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl font-black mb-3">🏆</div>
+            <h3 class="text-base font-extrabold text-white mb-1.5">Resultado Profissional</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Artes de alto impacto visual com hierarquia clara de preço, prontas tanto para divulgação digital quanto para impressão.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 09: ARQUITETURA & DESENVOLVIMENTO DO SISTEMA
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="09. Desenvolvimento & Tecnologia">
+      <div class="max-w-5xl mx-auto w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">09 · Engenharia de Software</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-black text-white mt-1">Desenvolvimento do Sistema</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Arquitetura leve, moderna e independente construída sobre a tríade padrão da Web.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300">
+            Zero Dependências Externas Pesadas
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- HTML5 -->
+          <div class="bg-slate-900 border border-orange-500/40 rounded-2xl p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-orange-500/20 text-orange-400 font-black text-sm">HTML5</span>
+              <span class="text-xs font-mono text-slate-400">index.html</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Estrutura & Semântica</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Responsável pela estruturação e organização acessível dos elementos, formulários, telas de navegação e elementos <code class="text-orange-300">&lt;canvas&gt;</code> de renderização gráfica.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1 border-t border-slate-800 pt-3">
+              <li>• Acessibilidade ARIA & navegação semântica</li>
+              <li>• Telas modulares (Editor, Escalas, Modelos, Salvos, Manual)</li>
+            </ul>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="bg-slate-900 border border-blue-500/40 rounded-2xl p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-blue-500/20 text-blue-400 font-black text-sm">CSS3</span>
+              <span class="text-xs font-mono text-slate-400">styles.css</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Visual, Animações & Layout</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Responsável pela aparência visual profissional em tema Dark, micro-interações, layout fluido em Grid/Flexbox e responsividade completa para desktop, tablet e celular.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1 border-t border-slate-800 pt-3">
+              <li>• Variáveis CSS customizáveis (<code class="text-blue-300">:root</code>)</li>
+              <li>• Regras nativas de impressão (<code class="text-blue-300">@media print</code>)</li>
+            </ul>
+          </div>
+
+          <!-- JavaScript ES6+ -->
+          <div class="bg-slate-900 border border-yellow-500/40 rounded-2xl p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-yellow-500/20 text-yellow-300 font-black text-sm">JavaScript ES6+</span>
+              <span class="text-xs font-mono text-slate-400">app.js</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Motor Gráfico & Interatividade</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Responsável pelas funcionalidades, navegação dinâmica, motor Canvas 2D HD, drag-and-drop com Pointer Events, cálculo de contraste YIQ, persistência em <code class="text-yellow-300">localStorage</code> e exportação de arquivos.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1 border-t border-slate-800 pt-3">
+              <li>• Renderização em alta resolução (2400×1720px)</li>
+              <li>• Funciona 100% no navegador sem servidor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 10: PLANOS DE ACESSO & INVESTIMENTO
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="10. Planos de Acesso">
+      <div class="max-w-6xl mx-auto w-full space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">10 · Investimento & Suporte</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-black text-white">Planos de Acesso Flexíveis</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            A proposta do projeto une a entrega do sistema ao acompanhamento e assistência especializada ao usuário. Escolha a modalidade ideal para o seu comércio:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pt-2">
+          <!-- PLANO MENSAL -->
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-500 transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Plano Básico</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px] font-bold">Mensalidade</span>
+              </div>
+              <h3 class="text-2xl font-black text-white">Mensal</h3>
+              <div class="my-4 pb-4 border-b border-slate-800">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm font-bold text-slate-400">R$</span>
+                  <span class="text-4xl font-black text-white">100,00</span>
+                  <span class="text-xs font-semibold text-slate-400">/ MÊS</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Plano básico, ideal para quem busca <strong>acompanhamento e suporte contínuo</strong>, sem acesso às ferramentas e funcionalidades avançadas.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Acesso ao editor básico de ofertas</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Suporte e acompanhamento contínuo</li>
+                <li class="flex items-center gap-2 text-slate-500"><span>✕</span> Sem recursos e ferramentas avançadas</li>
+              </ul>
+            </div>
+            <button type="button" onclick="goToSlide(10)" class="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">
+              Selecionar Plano Mensal
+            </button>
+          </div>
+
+          <!-- PLANO SEMESTRAL -->
+          <div class="bg-slate-900 border border-blue-500/50 rounded-2xl p-6 flex flex-col justify-between hover:border-blue-400 transition">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Intermediário</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 text-[11px] font-bold">6 Meses</span>
+              </div>
+              <h3 class="text-2xl font-black text-white">Semestral</h3>
+              <div class="my-4 pb-4 border-b border-slate-800">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm font-bold text-slate-400">R$</span>
+                  <span class="text-4xl font-black text-white">500,00</span>
+                  <span class="text-xs font-semibold text-slate-400">/ Semestral</span>
+                </div>
+                <p class="text-xs font-bold text-blue-300 mt-1">
+                  Facilidade no pagamento: parcele em até 6x de R$ 83,33 no cartão de crédito.
+                </p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Aproveite o <strong>acesso semilimitado às ferramentas</strong>, com mais recursos e possibilidades para aproveitar ao máximo o serviço.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-300">
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Acesso semilimitado às ferramentas</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Parcelamento em até 6x de R$ 83,33</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Acompanhamento e assistência técnica</li>
+              </ul>
+            </div>
+            <button type="button" onclick="goToSlide(10)" class="mt-6 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">
+              Selecionar Plano Semestral
+            </button>
+          </div>
+
+          <!-- PLANO VITALÍCIO (DESTAQUE) -->
+          <div class="bg-gradient-to-b from-slate-900 via-slate-900 to-amber-950/20 border-2 border-amber-400 rounded-2xl p-6 flex flex-col justify-between shadow-2xl shadow-amber-500/15 relative">
+            <div class="absolute -top-3.5 right-5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow">
+              ★ Mais Escolhido · Melhor Custo-Benefício
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Acesso Completo</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">Sem Mensalidades</span>
+              </div>
+              <h3 class="text-2xl font-black text-white">Vitalício</h3>
+              <div class="my-4 pb-4 border-b border-slate-800">
+                <div class="flex items-baseline gap-1">
+                  <span class="text-sm font-bold text-amber-400">R$</span>
+                  <span class="text-4xl font-black text-amber-400">650,00</span>
+                  <span class="text-xs font-bold text-emerald-400 ml-1">PAGAMENTO ÚNICO</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">
+                  Pague uma única vez e tenha o sistema definitivo no seu comércio.
+                </p>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                <strong>Pagamento único</strong>, acesso a <strong>recursos ilimitados</strong> e <strong>acesso total às ferramentas disponíveis</strong> no Estúdio Pro.
+              </p>
+              <ul class="space-y-2 text-xs text-slate-200">
+                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Acesso 100% ilimitado e vitalício</li>
+                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Todas as ferramentas avançadas liberadas</li>
+                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Exportação HD PNG, JPG, PDF & Instagram</li>
+              </ul>
+            </div>
+            <button type="button" onclick="goToSlide(10)" class="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white font-extrabold text-xs shadow-lg shadow-red-600/30 transition">
+              Garantir Acesso Vitalício
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 11: CONCLUSÃO & CHAMADA PARA AÇÃO (CTA)
+         ===================================================================== -->
+    <section class="slide w-full flex-col justify-center py-6" data-title="11. Conclusão & Contato">
+      <div class="max-w-4xl mx-auto w-full text-center space-y-6 bg-slate-900/90 border border-slate-700/80 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold uppercase tracking-widest">
+          11 · Conclusão & Transformação Comercial
+        </div>
+
+        <h2 class="font-display text-3xl sm:text-5xl font-black text-white leading-tight">
+          Ofertas Profissionais em Minutos. <span class="text-amber-400">Mais Vendas Todos os Dias.</span>
+        </h2>
+
+        <p class="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          O <strong class="text-white">Gerador de Ofertas</strong> torna a criação de divulgações mais <strong class="text-amber-400">simples, rápida e padronizada</strong> na rotina comercial. Com poucos passos, o usuário preenche os dados, acompanha o resultado ao vivo e gera a peça pronta diretamente no navegador, sem depender de ferramentas complexas.
+        </p>
+
+        <!-- Resumo de Impacto -->
+        <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto pt-2">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-amber-400">100%</div>
+            <div class="text-[11px] text-slate-400 font-semibold">Direto no Navegador</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-emerald-400">2400px</div>
+            <div class="text-[11px] text-slate-400 font-semibold">Qualidade HD Final</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-xl sm:text-2xl font-black text-orange-400">6 Formatos</div>
+            <div class="text-[11px] text-slate-400 font-semibold">Prontos p/ Instagram</div>
+          </div>
+        </div>
+
+        <!-- Assinatura Institucional -->
+        <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Desenvolvimento & Suporte</div>
+            <div class="text-sm font-extrabold text-white">Grupo Gerador de Ofertas · SENAC</div>
+            <div class="text-xs text-slate-400">Turma T 2026.6.119 – Técnico em Desenvolvimento de Sistemas</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="goToSlide(0)" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition">
+              ↺ Rever Apresentação
+            </button>
+            <button type="button" onclick="goToSlide(9)" class="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white font-extrabold text-xs shadow-lg shadow-red-600/30 transition">
+              Escolher Plano Agora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR DE CONTROLE -->
+  <footer class="h-14 px-4 sm:px-8 border-t border-slate-800/90 bg-slate-950/90 backdrop-blur-md flex items-center justify-between z-30">
+    <div class="text-[11px] text-slate-400 hidden sm:flex items-center gap-2">
+      <span>Dica: Use as setas</span>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[10px]">←</kbd>
+      <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[10px]">→</kbd>
+      <span>ou deslize na tela</span>
+    </div>
+
+    <div class="flex items-center gap-3 mx-auto sm:mx-0">
+      <button id="prev-slide-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none border border-slate-700 text-xs font-bold text-white flex items-center gap-1.5 transition">
+        <span>←</span>
+        <span>Anterior</span>
+      </button>
+      <button id="next-slide-btn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none text-xs font-extrabold text-white flex items-center gap-1.5 shadow-md shadow-red-600/20 transition">
+        <span>Próximo</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="text-[11px] text-slate-500 hidden md:block font-semibold">
+      Gerador de Ofertas · Estúdio Pro
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const counterEl = document.getElementById('slide-counter');
+      const prevBtn = document.getElementById('prev-slide-btn');
+      const nextBtn = document.getElementById('next-slide-btn');
+      const topDotsContainer = document.getElementById('top-dots-container');
+      const indexModal = document.getElementById('slides-index-modal');
+      const indexGrid = document.getElementById('index-grid');
+
+      // Constrói indicadores superiores e menu índice
+      slides.forEach((slide, idx) => {
+        const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+
+        // Ponto de progresso superior
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = title;
+        dot.className = 'h-2 rounded-full transition-all duration-300 bg-slate-700 hover:bg-slate-500 w-2.5';
+        dot.addEventListener('click', () => goToSlide(idx));
+        topDotsContainer.appendChild(dot);
+
+        // Cartão no modal de índice
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'text-left p-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-400 transition flex flex-col gap-1';
+        item.innerHTML = `
+          <span class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">Slide ${String(idx + 1).padStart(2, '0')}</span>
+          <span class="text-xs font-bold text-white line-clamp-1">${title.replace(/^\d+\.\s*/, '')}</span>
+        `;
+        item.addEventListener('click', () => {
+          goToSlide(idx);
+          closeIndexModal();
+        });
+        indexGrid.appendChild(item);
+      });
+
+      function updateUI() {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === currentIndex);
+          if (idx === currentIndex) slide.scrollTop = 0;
+        });
+
+        counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1;
+
+        const dots = Array.from(topDotsContainer.children);
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.className = 'h-2 rounded-full transition-all duration-300 bg-amber-400 w-7';
+          } else if (idx < currentIndex) {
+            dot.className = 'h-2 rounded-full transition-all duration-300 bg-red-500/80 w-2.5';
+          } else {
+            dot.className = 'h-2 rounded-full transition-all duration-300 bg-slate-700 hover:bg-slate-500 w-2.5';
+          }
+        });
+      }
+
+      window.goToSlide = function (index) {
+        if (index < 0 || index >= totalSlides) return;
+        currentIndex = index;
+        updateUI();
+      };
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+      // Atalhos de teclado
+      document.addEventListener('keydown', (e) => {
+        if (!indexModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeIndexModal();
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (document.activeElement.tagName !== 'BUTTON') {
+            e.preventDefault();
+            goToSlide(currentIndex + 1);
+          }
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === 'Home') {
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          goToSlide(totalSlides - 1);
+        }
+      });
+
+      // Gestos de toque (Swipe horizontal no mobile/tablet)
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Modal Índice
+      function openIndexModal() {
+        indexModal.classList.remove('hidden');
+        indexModal.classList.add('flex');
+      }
+      function closeIndexModal() {
+        indexModal.classList.add('hidden');
+        indexModal.classList.remove('flex');
+      }
+      document.getElementById('toggle-menu-btn').addEventListener('click', openIndexModal);
+      document.getElementById('close-menu-btn').addEventListener('click', closeIndexModal);
+      indexModal.addEventListener('click', (e) => {
+        if (e.target === indexModal) closeIndexModal();
+      });
+
+      // Tela Cheia
+      document.getElementById('fullscreen-btn').addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      // Demonstração interativa de paletas no Slide 04
+      const demoCard = document.getElementById('demo-banner-card');
+      const demoAccent = document.getElementById('demo-banner-accent');
+      const demoLine = document.getElementById('demo-banner-line');
+      const demoPriceBox = document.getElementById('demo-banner-pricebox');
+      const demoPalName = document.getElementById('demo-palette-name');
+
+      document.querySelectorAll('.demo-pal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bg = btn.dataset.bg;
+          const accent = btn.dataset.accent;
+          const box = btn.dataset.box;
+          const label = btn.dataset.label;
+
+          demoCard.style.backgroundColor = bg;
+          demoAccent.style.backgroundColor = accent;
+          demoAccent.style.color = (accent === '#facc15' || accent === '#bef264' || accent === '#eab308') ? '#0f172a' : '#ffffff';
+          demoLine.style.backgroundColor = accent;
+          demoPriceBox.style.backgroundColor = box;
+          demoPriceBox.style.borderColor = accent;
+          demoPriceBox.style.color = (box === '#ffdf00') ? '#0f172a' : '#ffffff';
+          demoPalName.textContent = label;
+
+          document.querySelectorAll('.demo-pal-btn').forEach((b) => {
+            b.classList.remove('border-amber-400', 'text-white');
+            b.classList.add('border-slate-700', 'text-slate-300');
+          });
+          btn.classList.remove('border-slate-700', 'text-slate-300');
+          btn.classList.add('border-amber-400', 'text-white');
+        });
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
